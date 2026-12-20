@@ -1,17 +1,17 @@
-name = "cco-nav"
+name = "ooscsoo-nav"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
 workers_dev = true
 
-# 自定义域名：cco.cc.cd 根域名（不加前缀）
+# 自定义域名：ooscsoo.cv 根域名（不加前缀）
 routes = [
-  { pattern = "cco.cc.cd", custom_domain = true }
+  { pattern = "ooscsoo.cv", custom_domain = true }
 ]
 
 [[d1_databases]]
 binding = "DB"
-database_name = "cco-nav-db"
-database_id = "2dc0b6c3-b9dd-414e-abcb-29ec7d9bd3d4"
+database_name = "ooscsoo-nav-db"
+database_id = "ed86b25e-b35e-439b-ab40-1c85ff2adf34"
 
 # 管理员变量 AUTH_USERNAME / AUTH_PASSWORD / AUTH_SECRET 在 Cloudflare Worker 设置中配置，不写进仓库。
 [vars]
