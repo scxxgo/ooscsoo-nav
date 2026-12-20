@@ -286,3 +286,23 @@ async function ensure(env) {
     }
   }
 }
+
+// Import v2: /api/data returns {groups, sites} separately.
+async function ensure(env) {
+  await env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS groups (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, icon TEXT DEFAULT '', description TEXT DEFAULT '', sort INTEGER DEFAULT 0)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS sites (id INTEGER PRIMARY KEY AUTOINCREMENT, group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE, name TEXT NOT NULL, url TEXT NOT NULL, description TEXT DEFAULT '', icon TEXT DEFAULT '', sort INTEGER DEFAULT 0)`),
+  ]);
+  const c = await env.DB.prepare('SELECT COUNT(*) AS n FROM sites').first();
+  if (c && c.n === 0) {
+    const r = await fetch('https://cco.cc.cd/api/data');
+    const d = await r.json();
+    await env.DB.prepare('DELETE FROM groups').run();
+    for (const g of d.groups || []) {
+      await env.DB.prepare('INSERT INTO groups (id, name, icon, description, sort) VALUES (?, ?, ?, ?, ?)').bind(g.id, g.name, g.icon || '', g.description || '', g.sort || 0).run();
+    }
+    for (const s of d.sites || []) {
+      await env.DB.prepare('INSERT INTO sites (id, group_id, name, url, description, icon, sort) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(s.id, s.group_id, s.name, s.url, s.description || '', s.icon || s.icon_url || '', s.sort || 0).run();
+    }
+  }
+}
