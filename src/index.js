@@ -10,7 +10,7 @@ const SEED = [
   ['开发资源', '💻', '代码托管与技术问答', [['GitHub', 'https://github.com/', '代码托管与协作平台'], ['Stack Overflow', 'https://stackoverflow.com/', '程序员问答社区']]],
 ];
 
-async function ensure(env) {
+async function ensureSeed(env) {
   await env.DB.batch([
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS groups (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, icon TEXT DEFAULT '🔗', description TEXT DEFAULT '', sort INTEGER DEFAULT 0)`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS sites (id INTEGER PRIMARY KEY AUTOINCREMENT, group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE, name TEXT NOT NULL, url TEXT NOT NULL, description TEXT DEFAULT '', icon TEXT DEFAULT '', sort INTEGER DEFAULT 0)`),
@@ -269,7 +269,7 @@ export default {
 };
 
 // ooscsoo.cv first deploy: import groups/sites read-only from cco.cc.cd when D1 is empty.
-async function ensure(env) {
+async function ensureImportV1(env) {
   await env.DB.batch([
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS groups (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, icon TEXT DEFAULT '', description TEXT DEFAULT '', sort INTEGER DEFAULT 0)`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS sites (id INTEGER PRIMARY KEY AUTOINCREMENT, group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE, name TEXT NOT NULL, url TEXT NOT NULL, description TEXT DEFAULT '', icon TEXT DEFAULT '', sort INTEGER DEFAULT 0)`),
